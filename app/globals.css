@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;1,9..40,300&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #050508;
+  --surface: #0d0d14;
+  --border: rgba(255,255,255,0.06);
+  --accent: #00f5c4;
+  --accent2: #7c3aed;
+  --accent3: #f97316;
+  --text: #e8e8f0;
+  --muted: #5a5a72;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #1e1e2e var(--bg);
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #1e1e2e; border-radius: 2px; }
+
+canvas { display: block; }
+
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -200%;
+  z-index: 998;
+  width: 400%;
+  height: 400%;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.5s steps(1) infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0,0) }
+  10% { transform: translate(-1%,-2%) }
+  20% { transform: translate(2%,1%) }
+  30% { transform: translate(-2%,2%) }
+  40% { transform: translate(1%,-1%) }
+  50% { transform: translate(-1%,2%) }
+  60% { transform: translate(2%,-2%) }
+  70% { transform: translate(-2%,1%) }
+  80% { transform: translate(1%,2%) }
+  90% { transform: translate(-1%,-1%) }
+}
+
+.glow-line {
+  box-shadow: 0 0 12px rgba(0,245,196,0.3);
+}
